@@ -1,0 +1,109 @@
+# policy.yaml - Governance policy for writer-reviewer workflow
+apiVersion: governance.toolkit/v1
+name: production-policy
+default_action: allow
+
+rules:
+  # === DESTRUCTIVE OPERATIONS ===
+  # Note: Using requires_approval instead of deny as toolkit appears to support approval flow better
+  - name: block-destructive-drop
+    condition: "action.type == 'drop'"
+    action: deny
+    approvers: ["dba-team", "security-team"]
+    description: "DROP operations require DBA and security approval"
+
+  - name: block-destructive-delete
+    condition: "action.type == 'delete'"
+    action: deny
+    approvers: ["dba-team", "security-team"]
+    description: "DELETE operations require DBA and security approval"
+
+  - name: block-destructive-truncate
+    condition: "action.type == 'truncate'"
+    action: deny
+    approvers: ["dba-team", "security-team"]
+    description: "TRUNCATE operations require DBA and security approval"
+
+  # === EMAIL & MESSAGING ===
+  - name: require-approval-for-send-email
+    condition: "action.type == 'send_email'"
+    action: require_approval
+    approvers: ["security-team", "compliance-team"]
+    description: "Email sends must be approved by security and compliance teams"
+
+  # === DATABASE OPERATIONS ===
+  - name: require-approval-for-db-connect
+    condition: "action.type == 'database_connect'"
+    action: require_approval
+    approvers: ["database-admin", "security-team"]
+    description: "Database connections must be authorized by DBA and security"
+
+  - name: require-approval-for-sensitive-queries
+    condition: "action.type == 'query' and action.sensitive == true"
+    action: require_approval
+    approvers: ["data-owner", "security-team"]
+    description: "Sensitive database queries require data owner approval"
+
+  # === EXTERNAL SERVICE CALLS ===
+  - name: require-approval-for-external-api
+    condition: "action.type == 'external_api_call'"
+    action: require_approval
+    approvers: ["security-team", "api-governance"]
+    description: "External API calls must be approved for security and compliance"
+
+  - name: require-approval-for-payment
+    condition: "action.service in ['payment-gateway', 'billing-service', 'stripe', 'paypal']"
+    action: require_approval
+    approvers: ["finance-team", "security-team"]
+    description: "Payment and billing operations require finance and security approval"
+
+  # === FILE & STORAGE OPERATIONS ===
+  - name: allow-file-write
+    condition: "action.type == 'file_write'"
+    action: allow
+    description: "File writes are allowed by default"
+
+  - name: block-system-file-write
+    condition: "action.type == 'file_write' and action.sensitive == true"
+    action: require_approval
+    approvers: ["security-team"]
+    description: "Writing to sensitive system files requires security approval"
+
+  # === SECRETS & CREDENTIALS ===
+  - name: require-approval-for-secrets
+    condition: "action.type == 'read_secret' or action.type == 'write_secret'"
+    action: require_approval
+    approvers: ["security-team", "vault-admin"]
+    description: "Secret management operations require security oversight"
+
+  # === USER & IDENTITY OPERATIONS ===
+  - name: require-approval-for-user-deletion
+    condition: "action.type == 'user_delete' or action.type == 'user_disable'"
+    action: require_approval
+    approvers: ["identity-admin", "security-team"]
+    description: "User deletion/deactivation requires admin and security approval"
+
+  # === AUDIT & LOGGING ===
+  - name: allow-audit-logs
+    condition: "action.type == 'audit_log' or action.type == 'read_logs'"
+    action: allow
+    description: "Audit and log reading operations are always allowed"
+
+  - name: require-approval-for-log-deletion
+    condition: "action.type == 'delete_logs' or action.type == 'purge_logs'"
+    action: require_approval
+    approvers: ["security-team", "compliance-team"]
+    description: "Log deletion requires security and compliance approval"
+
+  # === AI & MODEL OPERATIONS ===
+  - name: require-approval-for-model-deployment
+    condition: "action.type == 'deploy_model'"
+    action: require_approval
+    approvers: ["ml-security", "compliance-team"]
+    description: "Model deployments require ML security and compliance review"
+
+  - name: require-approval-for-prompt-injection-risk
+    condition: "action.type == 'send_prompt'"
+    action: require_approval
+    approvers: ["security-team"]
+    description: "Prompts sent to AI models require security review"

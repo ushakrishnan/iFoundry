@@ -1,0 +1,75 @@
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.hypothesis/
+.tox/
+.nox/
+
+# Build, packaging, and coverage artifacts
+build/
+dist/
+site/
+.eggs/
+*.egg
+*.egg-info/
+pip-wheel-metadata/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Runtime output and local logs
+runtime-logs/
+*.log
+*.out
+*.err
+
+# Repository documentation and notes directories
+docs/
+info/
+
+# Local tracking and generated planning artifacts
+.copilot-tracking/
+
+# Generated test and workflow outputs
+tests/__pycache__/
+src/**/__pycache__/
+*.jsonl
+
+# Jupyter artifacts (if used locally)
+.ipynb_checkpoints/
+
+# IDE/editor artifacts
+.vscode/settings.json
+.vscode/*.code-workspace
+.idea/
+*.swp
+*.swo
+*~
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini

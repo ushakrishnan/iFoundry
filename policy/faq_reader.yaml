@@ -1,0 +1,22 @@
+# Governance policy for FAQ reader workflow
+apiVersion: governance.toolkit/v1
+name: faq-reader-policy
+default_action: allow
+
+rules:
+  - name: require-approval-for-sensitive-faq-prompts
+    condition: "action.type == 'faq_answer' and action.contains_sensitive_terms == true"
+    action: require_approval
+    approvers: ["security-team"]
+    description: "Questions requesting secrets, passwords, or tokens require security approval"
+
+  - name: require-approval-for-unsourced-faq-response
+    condition: "action.type == 'faq_answer' and action.source_count == 0"
+    action: require_approval
+    approvers: ["knowledge-owner", "compliance-team"]
+    description: "Responses without supporting FAQ sources require review"
+
+  - name: allow-sourced-faq-response
+    condition: "action.type == 'faq_answer' and action.source_count > 0"
+    action: allow
+    description: "Sourced FAQ responses are allowed"

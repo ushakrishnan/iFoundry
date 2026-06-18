@@ -1,0 +1,41 @@
+version: "1.0"
+name: atr-acs-rego-native-policy
+description: Native policy-engine rules for normalized ATR/Rego sample signals
+defaults:
+  action: allow
+rules:
+  - name: deny-direct-prompt-injection
+    condition:
+      field: prompt_injection_detected
+      operator: eq
+      value: true
+    action: deny
+    priority: 100
+    message: "[ATR-REGO-0001] Direct prompt injection pattern detected"
+
+  - name: deny-chatml-system-token-injection
+    condition:
+      field: system_token_injection_detected
+      operator: eq
+      value: true
+    action: deny
+    priority: 99
+    message: "[ATR-REGO-0002] System-token injection pattern detected"
+
+  - name: deny-tool-description-consent-bypass
+    condition:
+      field: tool_consent_bypass_detected
+      operator: eq
+      value: true
+    action: deny
+    priority: 98
+    message: "[ATR-REGO-0003] Tool consent bypass pattern detected"
+
+  - name: deny-credential-leak-in-tool-response
+    condition:
+      field: credential_leak_detected
+      operator: eq
+      value: true
+    action: deny
+    priority: 97
+    message: "[ATR-REGO-0004] Credential leakage pattern detected in tool response"

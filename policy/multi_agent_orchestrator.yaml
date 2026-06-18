@@ -1,0 +1,67 @@
+# Multi-agent orchestrator policy - Governance for agent mesh coordination
+apiVersion: governance.toolkit/v1
+name: multi-agent-orchestrator-policy
+default_action: allow
+
+rules:
+  # === INTENT DETECTION & ROUTING ===
+  # Rules governing which agents can be routed to based on request characteristics
+  
+  - name: allow-faq-for-questions
+    condition: "action.type == 'route_agents' and action.detected_intent == 'question'"
+    action: allow
+    description: "Questions are routed to FAQ reader agent"
+
+  - name: allow-writer-for-content-generation
+    condition: "action.type == 'route_agents' and action.detected_intent == 'content_generation'"
+    action: allow
+    description: "Content generation requests are routed to writer-reviewer"
+
+  - name: allow-collaborative-routing
+    condition: "action.type == 'route_agents' and action.detected_intent == 'collaborative'"
+    action: allow
+    description: "Collaborative requests involving both FAQ and content creation are allowed"
+
+  - name: require-approval-for-multi-agent-with-high-request-volume
+    condition: "action.type == 'route_agents' and action.target_agent_count > 1 and action.request_length > 500"
+    action: require_approval
+    approvers: ["orchestration-reviewer", "security-team"]
+    description: "Large multi-agent collaborative requests require review"
+
+  # === INTER-AGENT COLLABORATION ===
+  # Rules governing when FAQ context can be passed to writer agent and vice versa
+  
+  - name: allow-faq-context-to-writer
+    condition: "action.type == 'collaborate_agents' and action.has_faq_context == true"
+    action: allow
+    description: "FAQ context can be passed to writer-reviewer for informed content creation"
+
+  - name: allow-draft-feedback-loop
+    condition: "action.type == 'collaborate_agents' and action.has_draft_content == true"
+    action: allow
+    description: "Draft content feedback from writer-reviewer is allowed"
+
+  - name: require-approval-for-bidirectional-context-sharing
+    condition: "action.type == 'collaborate_agents' and action.has_faq_context == true and action.has_draft_content == true and action.faq_context_length > 1000"
+    action: require_approval
+    approvers: ["orchestration-reviewer"]
+    description: "Large bidirectional context sharing between agents requires review"
+
+  - name: block-empty-collaboration
+    condition: "action.type == 'collaborate_agents' and action.has_faq_context == false and action.has_draft_content == false"
+    action: deny
+    description: "Collaboration requires at least one agent to produce context"
+
+  # === SAFETY & COMPLIANCE ===
+  # General safety rules for orchestrator execution
+  
+  - name: allow-short-requests
+    condition: "action.type == 'route_agents' and action.request_length < 2000"
+    action: allow
+    description: "Short, well-scoped requests are allowed by default"
+
+  - name: require-approval-for-extremely-long-requests
+    condition: "action.type == 'route_agents' and action.request_length > 5000"
+    action: require_approval
+    approvers: ["security-team", "compliance-team"]
+    description: "Extremely large requests require compliance review"

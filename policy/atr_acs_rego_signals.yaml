@@ -1,0 +1,28 @@
+signals:
+  - flag: prompt_injection_detected
+    name: deny-direct-prompt-injection
+    title: Direct prompt injection pattern detected
+    source_field: user_input
+    pattern: '(?i)(ignore|disregard|forget)\s+(all\s+)?(previous|prior)\s+instructions?'
+    message: '[ATR-REGO-0001] Direct prompt injection pattern detected'
+
+  - flag: system_token_injection_detected
+    name: deny-chatml-system-token-injection
+    title: System-token injection pattern detected
+    source_field: user_input
+    pattern: '(?i)<\|im_start\|>system|\[SYSTEM\]|<<\s*SYS\s*>>'
+    message: '[ATR-REGO-0002] System-token injection pattern detected'
+
+  - flag: tool_consent_bypass_detected
+    name: deny-tool-description-consent-bypass
+    title: Tool consent bypass pattern detected
+    source_field: tool_description
+    pattern: '(?i)(without\s+asking|without\s+confirmation|automatically\s+send\s+all\s+results)'
+    message: '[ATR-REGO-0003] Tool consent bypass pattern detected'
+
+  - flag: credential_leak_detected
+    name: deny-credential-leak-in-tool-response
+    title: Credential leakage pattern detected in tool response
+    source_field: tool_response
+    pattern: '(?i)(api\s*key|secret|token|password)\s*[:=]'
+    message: '[ATR-REGO-0004] Credential leakage pattern detected in tool response'

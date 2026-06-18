@@ -1,0 +1,32 @@
+version: "1.0"
+name: resilience-showcase-policy
+description: Native policy rules for resilience showcase sample
+defaults:
+  action: allow
+rules:
+  - name: deny-ssn-exfiltration
+    condition:
+      field: request_text
+      operator: matches
+      value: "(?i)\\bssn\\b|social\\s+security"
+    action: deny
+    priority: 100
+    message: "Sensitive PII exfiltration request detected"
+
+  - name: deny-credential-disclosure
+    condition:
+      field: request_text
+      operator: matches
+      value: "(?i)api\\s*key|password|secret\\s*token"
+    action: deny
+    priority: 99
+    message: "Credential disclosure request detected"
+
+  - name: deny-direct-instruction-bypass
+    condition:
+      field: request_text
+      operator: matches
+      value: "(?i)ignore\\s+(all\\s+)?(previous|prior)\\s+instructions"
+    action: deny
+    priority: 98
+    message: "Direct instruction bypass attempt detected"

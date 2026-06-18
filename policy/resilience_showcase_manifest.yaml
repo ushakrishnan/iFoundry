@@ -1,0 +1,24 @@
+name: resilience-showcase-demo
+version: 0.1.0
+tool_name: external_search
+
+policy:
+  path: resilience_showcase_policy.yaml
+
+circuit_breaker:
+  failure_threshold: 2
+  recovery_timeout_seconds: 0.75
+  half_open_max_calls: 1
+
+audit:
+  jsonl_path: runtime-logs/resilience_showcase_audit.jsonl
+
+execution_sandbox:
+  ring: 3
+
+mcp_gateway:
+  max_tool_calls: 4
+
+kill_switch:
+  rate_limit_ring3_rate: 1.0
+  rate_limit_ring3_capacity: 1.0

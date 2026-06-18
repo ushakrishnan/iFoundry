@@ -1,0 +1,14 @@
+name: atr-acs-integrated-demo
+version: 0.1.0
+
+atr:
+  policy_input_field: input_text
+  min_severity: medium
+  rules_dir: ""
+
+acs:
+  policy_path: atr_acs_integrated_policy.yaml
+
+escalation:
+  escalate_on_severity:
+    - high

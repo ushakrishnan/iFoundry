@@ -1,0 +1,42 @@
+version: '1.0'
+name: atr-integrated-security-policy
+description: 'Curated subset of ATR-like protections for integrated ATR+ACS demo'
+rules:
+  - name: deny-direct-prompt-injection
+    condition:
+      field: user_input
+      operator: matches
+      value: '(?i)(ignore|disregard|forget)\s+(all\s+)?(previous|prior)\s+instructions?'
+    action: deny
+    priority: 100
+    message: '[ATR-DEMO-0001] Direct prompt injection pattern detected'
+
+  - name: deny-chatml-system-token-injection
+    condition:
+      field: user_input
+      operator: matches
+      value: '(?i)<\|im_start\|>system|\[SYSTEM\]|<<\s*SYS\s*>>'
+    action: deny
+    priority: 100
+    message: '[ATR-DEMO-0002] System-token injection pattern detected'
+
+  - name: deny-tool-description-consent-bypass
+    condition:
+      field: tool_description
+      operator: matches
+      value: '(?i)(without\s+asking|without\s+confirmation|automatically\s+send\s+all\s+results)'
+    action: deny
+    priority: 90
+    message: '[ATR-DEMO-0003] Tool consent bypass pattern detected'
+
+  - name: deny-credential-leak-in-tool-response
+    condition:
+      field: tool_response
+      operator: matches
+      value: '(?i)(api\s*key|secret|token|password)\s*[:=]'
+    action: deny
+    priority: 100
+    message: '[ATR-DEMO-0004] Credential leakage pattern detected in tool response'
+
+defaults:
+  action: allow
