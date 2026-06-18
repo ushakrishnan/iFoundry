@@ -22,7 +22,7 @@ iFoundry includes:
 * Runnable sample agents
 * Policy manifests and sample governance inputs
 * Tests used to evaluate behavior of those samples
-* Supporting quick-start and implementation docs
+* Supporting implementation notes and in-repo code references
 
 ## At a glance
 
@@ -31,7 +31,7 @@ iFoundry includes:
 | src/ifoundry/agents | Runnable agent samples |
 | policy | Governance manifests, policy files, and sample events |
 | tests | Unit and scenario tests |
-| docs | Quick starts and implementation notes |
+| src/ifoundry/agents/templates | Agent workflow template |
 | scripts/start_work_auth.py | Start-of-day Azure context and token check helper |
 
 ## Agent samples
@@ -206,12 +206,15 @@ Key files under policy:
 
 Sample payloads live under policy/samples.
 
-## Documentation index
+## Agent readmes
 
-* [Orchestrator quick start](docs/orchestrator_quickstart.md)
-* [Step-by-step structure guide](docs/step_by_step_structure_guide.md)
-* [Refactoring numbered steps](docs/refactoring_complete_numbered_steps.md)
-* [Agent mesh demo results](docs/multi_agent_orchestrator_demo_results.md)
+* [Multi-Agent Orchestrator](src/ifoundry/agents/multi_agent_orchestrator/README.md)
+* [Writer-Reviewer](src/ifoundry/agents/writer_reviewer/README.md)
+* [FAQ Reader](src/ifoundry/agents/faq_reader/README.md)
+* [ATR + ACS Integrated](src/ifoundry/agents/atr_acs_integrated/README.md)
+* [ATR + native-policy signals](src/ifoundry/agents/atr_acs_rego/README.md)
+* [Orchestrator + ATR + ACS](src/ifoundry/agents/multi_agent_orchestrator_atr_acs/README.md)
+* [Resilience Showcase](src/ifoundry/agents/resilience_showcase/README.md)
 
 ## VS Code debug support
 
